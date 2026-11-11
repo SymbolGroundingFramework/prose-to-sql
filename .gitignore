@@ -1,0 +1,53 @@
+# Build artefacts, databases and secrets — never commit.
+
+# The SQL container this pipeline produces (regenerable by re-running it)
+*.db
+*.db-shm
+*.db-wal
+*.sqlite
+
+# Engine working directories
+ums/out/
+ums/db/
+ums/frozen/
+ums/stages/
+temp/
+out/
+out_verify/
+output/
+
+# Backups and gate receipts
+*.bak
+*.bak*
+.spec_receipt.json
+
+# Prompts and model responses captured by llm_wrapper (may contain source text)
+temp/
+*.prompt.txt
+*.response.txt
+
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+venv/
+
+# Secrets — this repository calls a remote LLM; keys come from the environment
+.env
+.env.*
+*.key
+*.pem
+secrets.json
+auth.toml
+
+# Session exports — these have carried credentials before
+dsh-session-*.zip
+dsh_session_*_extracted/
+
+# Editor / OS noise
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.log

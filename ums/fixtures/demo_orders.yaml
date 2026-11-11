@@ -1,0 +1,83 @@
+# demo_orders.yaml — the tabular lane's FIRST descriptor (Phase B step 3/4).
+# Format authority: TABULAR_PIPELINE_SPEC.md §5 (+ §5.4 owner extensions).
+# This file is the single schema description consumed by BOTH the fixture
+# generator (gen_tabular_fixtures.py) and the loader (t01_describe.py onward) —
+# one description, two consumers, so the rig is self-consistent by construction.
+source:
+  id: demo_orders
+  kind: retail_oltp
+  owner: fixture-factory
+  contact: fixtures@local
+
+connection:
+  driver: csv                # v1 reads frozen CSVs (no live credentials at all)
+  dsn: ./demo_orders/        # directory of CSVs, one per table
+
+snapshot:
+  strategy: full              # the only strategy specified for v1 (spec §9)
+
+tables:
+  - name: customers
+    role: entity
+    entity_class: parties     # one of the declared five (spec §5.4)
+    grain: [customer_id]
+    attributes:
+      - name: full_name
+        predicate: named
+        description: "the customer's registered name"
+      - name: email
+        predicate: reachable_at
+        description: "contact address on file for the customer"
+    timestamp: updated_at
+    lineage:
+      row_key: [customer_id]
+
+  - name: products
+    role: entity
+    entity_class: accounts    # "the things they hold" (Ch 17's five)
+    grain: [product_id]
+    attributes:
+      - name: product_name
+        predicate: named
+        description: "catalog display name of the product"
+      - name: unit_price
+        predicate: priced_at
+        description: "list price in cents at snapshot time"
+    timestamp: updated_at
+    lineage:
+      row_key: [product_id]
+
+  - name: orders
+    role: event
+    entity_class: events
+    predicate: placed          # HUMAN-STATED (spec §5.3: never inferred)
+    description: "one row asserts this customer PLACED this order at placed_at"
+    grain: [order_id]
+    participants:
+      - role: AGENT
+        from: customer_id      # FK → the customers entity
+        target: entity
+    timestamp: placed_at
+    lineage:
+      row_key: [order_id]
+
+  - name: order_items
+    role: event
+    entity_class: events
+    predicate: contains         # HUMAN-STATED: 'order_items' is not the verb
+    description: "one row asserts this order CONTAINS this many units of the product"
+    grain: [order_id, line_number]
+    participants:
+      - role: AGENT
+        from: order_id         # FK → the orders HUB (one hub per row)
+        target: synapse
+      - role: PATIENT
+        from: product_id       # FK → the products entity
+        target: entity
+      - role: ATTRIBUTE
+        from: quantity         # a measure of the thing asserted (spec §5.3:
+        target: literal        #  QUANTITY is NOT one of the fifteen → ATTRIBUTE)
+        description: "units of the product on this line"
+    timestamp: null
+    lineage:
+      row_key: [order_id, line_number]

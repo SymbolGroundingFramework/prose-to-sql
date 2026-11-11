@@ -1,0 +1,13 @@
+customer_id,full_name,email,updated_at
+1000,Customer 1,customer1@example.test,2026-01-01T09:00:00Z
+1001,Customer 2,customer2@example.test,2026-01-02T09:00:00Z
+1002,Customer 3,customer3@example.test,2026-01-03T09:00:00Z
+1003,Customer 4,customer4@example.test,2026-01-04T09:00:00Z
+1004,Customer 5,customer5@example.test,2026-01-05T09:00:00Z
+1005,Customer 6,customer6@example.test,2026-01-06T09:00:00Z
+1006,Customer 7,customer7@example.test,2026-01-07T09:00:00Z
+1007,Customer 8,customer8@example.test,2026-01-08T09:00:00Z
+1008,Customer 9,customer9@example.test,2026-01-09T09:00:00Z
+1009,Customer 10,customer10@example.test,2026-01-10T09:00:00Z
+1010,Customer 11,customer11@example.test,2026-01-11T09:00:00Z
+1011,Customer 12,customer12@example.test,2026-01-12T09:00:00Z
