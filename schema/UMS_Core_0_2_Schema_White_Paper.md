@@ -5,6 +5,12 @@ Document revision: 1.0, 8 October 2026.
 Implementation described: UMS Core 0.2 SQLite candidate, published in the preceding conversation.
 Status: implementation white paper, not a new schema release or a final/golden certificate.
 
+> **Historical design record — 8 October 2026.** This paper predates the schema this
+> repository ships: it describes 45 tables and 237 columns, where `big_picture_docs/SCHEMA.md`
+> builds 60 and 416. Eleven of its table names do not exist in the build — five renamed, six
+> concepts never created. Read it for the reasoning — the typed-object registry in §5 and the
+> worked path in §11 — not for the DDL.
+
 ## Abstract
 
 UMS Core 0.2 provides a relational implementation of the claim-centered SGF workflow. Forty-five tables and 237 columns distinguish source versions, preparation runs, aligned selections, dictionary identities and definition revisions, mention/reference assessments, noun-phrase interpretation, predication occurrences, local frames, recursive groups, scoped operators, typed semantic links, assertion contexts, claim indexes and evidence. Canonical identifiers bind semantic meanings; internal object identifiers address occurrences and snapshot-local bindings. The schema supports a provisional-first grounding workflow and records optional later reconciliation without destructive rebinding. Explicit batch closure protects interpretation-local rows and selected evidence relationships.

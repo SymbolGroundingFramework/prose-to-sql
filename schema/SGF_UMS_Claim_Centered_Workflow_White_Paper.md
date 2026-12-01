@@ -5,6 +5,11 @@ Document revision: 1.0, 8 October 2026.
 Architecture snapshot: the claim-centered workflow developed in the conversation; companion implementation description: UMS Core 0.2.
 Status: architectural white paper. This document does not declare the implementation universally complete or golden.
 
+> **Historical design record — 8 October 2026.** This paper predates the pipeline this
+> repository ships: its six intermediate views do not map one-to-one onto the stage list, and
+> it grounds dictionaries before claims where the build grounds after materialisation. Read it
+> for the reasoning — attribution, scope, and the refusal to invent — which is argued well here.
+
 ## Abstract
 
 The Symbol Grounding Framework (SGF) and Universal Meaning Substrate (UMS) separate prose presentation from explicit, source-grounded semantic representation. An immutable source is prepared according to a declared coverage policy. Assessed aliases can be rendered using canonical surface forms, and resolved pronouns can be rendered using their referents. These readable intermediate views retain alignment to the original source. Semantic entities, concepts, predicates and other lexical components are bound to dynamically created provisional dictionary definitions and canonical identifiers. Claim extraction and decomposition produce a Claim IR that preserves attribution, scope, quantity, time, dependencies and unresolved interpretation. Semantic compilation expresses this content using Synapses, role-bound participants, recursive SynapseGroups, scope and typed links. Optional later reconciliation binds provisional definitions to compatible public or private dictionary entries or admits supported new entries into a private dictionary. Validation and relational materialization produce a UMS interpretation from which declared knowledge-graph and other projections are derived.

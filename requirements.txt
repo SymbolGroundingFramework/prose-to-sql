@@ -1,0 +1,14 @@
+# Runtime dependencies for the ums lane.
+#
+# Python 3.12 (developed against `py -3.12` on Windows; `python3.12` elsewhere).
+# After installing, fetch the parser model the pipeline loads:
+#
+#     py -3.12 -m spacy download en_core_web_sm
+#
+# spaCy's parser provides the structural evidence (tokens, dependency arcs, morphology)
+# that the deterministic stages read. PyYAML is used only by the tabular-lane fixture
+# generator and the descriptor gate. Nothing here calls an LLM; that goes through
+# ums/llm_wrapper.py over HTTP, with the key supplied by the environment.
+
+spacy>=3.8,<4
+PyYAML>=6.0

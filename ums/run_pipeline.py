@@ -58,6 +58,11 @@ def _write_manifest(manifest: dict) -> None:
     (measured 2026-10-29). The previous run stays reachable as run_manifest.prev.json.
     """
     path = HERE / "out" / "run_manifest.json"
+    # A fresh checkout has no out/ — .gitignore excludes it, so git never carries the
+    # directory, yet every stage writes there. Creating it here keeps the first
+    # invocation from tracebacking on a missing directory before any stage can run
+    # (measured on a clean copy of the public bundle, 2026-11-20).
+    path.parent.mkdir(parents=True, exist_ok=True)
     if path.exists():
         path.replace(path.with_name("run_manifest.prev.json"))
     path.write_text(json.dumps(manifest, indent=2), encoding="utf-8")

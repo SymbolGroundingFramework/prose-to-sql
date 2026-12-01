@@ -2,6 +2,8 @@
 
 **Free prose in. Normalised SQL out.**
 
+> **[Quickstart](QUICKSTART.md)** — build the container, freeze a document, compile it into claims. The first half needs no credentials.
+
 This is a compiler. It takes documents that make claims — essays, transcripts, white papers, articles — and turns them into a relational container whose smallest correctable unit is one **claim**, not one sentence and not one paragraph. The output shape is called the **UMS**.
 
 The reason is narrow and worth stating plainly: a sentence can hold several claims and only one truth value, so when the record is wrong it cannot say which part failed. A correction has to rewrite the sentence. If the unit is the claim, a correction changes one row and leaves the rest intact.
@@ -45,12 +47,39 @@ Two independent checks, both runnable:
 
 Fixtures `ums/fixtures/FX1`–`FX9` are the regression set; they cover nested attribution, pronoun without antecedent, passive with known subject, stance modifiers, markup-heavy text, and a five-paragraph document.
 
+## Status — measured, not claimed (2026-10-31)
+
+| Metric | Value |
+|---|---|
+| Fixture documents compiling end-to-end | **10 / 10 PASS** |
+| Mean round-trip composite | **0.9943** (baseline 0.8760); six documents at a perfect 1.0 |
+| Round-trip criticals / missing surfaces | **0 / 0** across the corpus |
+| Torture corpus (249 sentences, 416 claims) | **0.9782 PASS** — meaning 1.0, order 1.0 |
+| Stage gates firing in full runs | **0** (was 5 per run before the D1–D44 defect campaign) |
+| Repeated-run stability | **36 / 36 runs pass** |
+| Ledger law | FK 0 · dangling gaps 0 · every document-space span slices the frozen source exactly |
+| Prose + tabular in one ledger | **719 prose hubs beside 72 tabular hubs**, one query |
+
+Composite weights are engineering proxies, not calibrated to human judgement — treat them as within-system comparatives. One instrument remains honestly *unchecked* (`stance_promoted`: no output-side detector yet; never faked green). The rest is specified-but-unbuilt: 23 of the 60 tables are declared and empty, and third normal form is intended by design rather than certified by a functional-dependency audit. `ums/README.md` lists both.
+
+## Design laws
+
+- **A hole is legal; a guess is a defect.** `LEGAL_GAP`, unresolved pronouns and declared loss are correct output.
+- **Fifteen roles, closed.** A sixteenth is a federation failure, not a feature.
+- **Ordinals are identity; character offsets are provenance.** Never keys, never model-produced.
+- **Predication-centric.** A prose sentence and a transactional row compile to the same hub; an edge is not a predication.
+- **No hard-coded language content in Python** — Universal Dependencies structure and closed vocabularies only.
+- **Source and target language are separate settings;** acceptance for a target is ledger equivalence, not surface overlap.
+
 ## Documentation
 
-- **[UMS Core 0.2 Schema](schema/UMS_Core_0_2_Schema_White_Paper.md)** — what the container is
-- **[Claim-centred workflow](schema/SGF_UMS_Claim_Centered_Workflow_White_Paper.md)** — how claims move through it
+- **[QUICKSTART.md](QUICKSTART.md)** — from a clone to a claim in a table
+- **[big_picture_docs/SCHEMA.md](big_picture_docs/SCHEMA.md)** — the DDL this build reads; the schema authority
+- **[big_picture_docs/PIPELINE.md](big_picture_docs/PIPELINE.md)** — the step contract, and what the spec gate checks
 - **[Language-neutral specification](LANGNEUTRAL_SPEC.md)** — the contract, independent of this implementation
-- **[ums/README.md](ums/README.md)** — how to run it
+- **[ums/README.md](ums/README.md)** — what each stage is and why it is shaped that way
+- **[UMS Core 0.2 Schema](schema/UMS_Core_0_2_Schema_White_Paper.md)** — design background, 8 October 2026; predates the current schema (45 tables / 237 columns against today's 60 / 416), so read it for the reasoning, not the DDL
+- **[Claim-centred workflow](schema/SGF_UMS_Claim_Centered_Workflow_White_Paper.md)** — how claims move through the design, same date and same caveat
 
 ## Relationship to SGF
 
