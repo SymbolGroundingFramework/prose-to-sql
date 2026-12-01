@@ -2,6 +2,8 @@
 
 **Free prose in. Normalised SQL out.**
 
+Part of the [Symbol Grounding Framework](https://github.com/SymbolGroundingFramework). This repository is the **document intake** to the UMS — the Unified Meaning Substrate, a ledger in third normal form that is canonical for interpretation records rather than for facts. A second intake reads tabular sources into the same record type.
+
 > **[Quickstart](QUICKSTART.md)** — build the container, freeze a document, compile it into claims. The first half needs no credentials.
 
 This is a compiler. It takes documents that make claims — essays, transcripts, white papers, articles — and turns them into a relational container whose smallest correctable unit is one **claim**, not one sentence and not one paragraph. The output shape is called the **UMS**.
