@@ -151,12 +151,15 @@ OPENROUTER_URL   = "https://openrouter.ai/api/v1/chat/completions"  # direct to 
 OPENROUTER_KEY   = os.environ.get("OPENROUTER_KEY", "") or os.environ.get("OPENROUTER_API_KEY", "")
 OPENROUTER_MODEL = "deepseek/deepseek-v4.1-flash-1017"
 
-# Mercury 2.5 (Inception Labs) -- called THROUGH OpenRouter per owner
-# directive (2026-09-18): the direct api.inceptionlabs.ai path is dead
-# code. The model id on OpenRouter is inception/mercury-2.5. The key is
-# an OpenRouter key: env MERCURY_KEY, env OPENROUTER_KEY/_API_KEY, or
-# registry SOFTWARE\MercuryLabs\MERCURY_KEY -- never hardcoded, never
-# printed.
+# Mercury source -- historically Inception Labs' mercury-2.5, called THROUGH
+# OpenRouter per owner directive (2026-09-18); the direct api.inceptionlabs.ai
+# path is dead code. THE MODEL IS NOW AN ALIAS: inception/mercury-2.5 was
+# withdrawn from OpenRouter (verified 2026-12-01 -- 0 of 469 listed models
+# matched mercury|inception), so MERCURY_MODEL aliases OPENROUTER_MODEL and
+# this source is a synonym for `cloud`. Owner decision 2026-12-01: point the
+# mercury source at DeepSeek rather than retire it. The credential is an
+# OpenRouter key: env MERCURY_KEY, env OPENROUTER_KEY/_API_KEY, or registry
+# SOFTWARE\MercuryLabs\MERCURY_KEY -- never hardcoded, never printed.
 #
 # MODEL SWITCH 2026-09-29 (owner). Both directions were MEASURED on the
 # official instrument -- 5 torture sentences, propose stage, same day:
@@ -177,7 +180,7 @@ OPENROUTER_MODEL = "deepseek/deepseek-v4.1-flash-1017"
 # of the SPACE_BUNNY lines. Nothing else moves -- same endpoint, same
 # credential path.
 #
-MERCURY_MODEL = "inception/mercury-2.5"
+MERCURY_MODEL = OPENROUTER_MODEL   # alias, 2026-12-01: mercury-2.5 retired from OpenRouter
 # SPACE_BUNNY_MODEL = "stealth/space-bunny-alpha"
 MERCURY_URL   = "https://openrouter.ai/api/v1/chat/completions"
 # The constant KEEPS its historical name because what identifies the call
@@ -550,12 +553,11 @@ def call_mercury(prompt: str, model: str, temp: float | None,
     from `_load_mercury_key()` (env MERCURY_KEY, env OPENROUTER_*, or
     registry SOFTWARE\\MercuryLabs). Owner directive 2026-09-18: the direct
     api.inceptionlabs.ai path is dead code. The model behind it is
-    MERCURY_MODEL = inception/mercury-2.5 (the space-bunny experiment
-    2026-09-29 was measured, rejected, and reverted in 753439b — the
-    payload model is the constant below, verified live 2026-09-29: one
-    real call through this function answered with model
-    `inception/mercury-2.5` on env OPENROUTER_*). Returns the assistant
-    message content."""
+    MERCURY_MODEL, which since 2026-12-01 aliases OPENROUTER_MODEL because
+    inception/mercury-2.5 was withdrawn from OpenRouter (the space-bunny
+    experiment of 2026-09-29 was measured, rejected and reverted in
+    753439b). This source is therefore a synonym for `cloud`, and the
+    function returns the assistant message content."""
     key = _load_mercury_key()
     if not key:
         raise RuntimeError("Registry-key model credential missing (env "
