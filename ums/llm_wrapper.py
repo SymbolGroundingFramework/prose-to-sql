@@ -26,10 +26,12 @@ does. If you see that error again, check the registry before assuming the key is
 
 ## Approved model
 
-    deepseek/deepseek-v4-flash        (deepseek/deepseek-v4-flash on OpenRouter)
+    deepseek/deepseek-v4.1-flash-1017  (deepseek/deepseek-v4.1-flash-1017 on OpenRouter)
 
 The owner approved ONLY cheap models. Do not substitute a premium model. The default model
-constant in this file is already deepseek/deepseek-v4-flash.
+constant in this file is deepseek/deepseek-v4.1-flash-1017 -- switched 2026-12-01 on the
+owner's call: newer, cheaper, faster and more capable than deepseek-v4-flash, which it
+replaces.
 
 ## Purpose
 
@@ -147,7 +149,7 @@ import os
 
 OPENROUTER_URL   = "https://openrouter.ai/api/v1/chat/completions"  # direct to OpenRouter
 OPENROUTER_KEY   = os.environ.get("OPENROUTER_KEY", "") or os.environ.get("OPENROUTER_API_KEY", "")
-OPENROUTER_MODEL = "deepseek/deepseek-v4-flash"
+OPENROUTER_MODEL = "deepseek/deepseek-v4.1-flash-1017"
 
 # Mercury 2.5 (Inception Labs) -- called THROUGH OpenRouter per owner
 # directive (2026-09-18): the direct api.inceptionlabs.ai path is dead
